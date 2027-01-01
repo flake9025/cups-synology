@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<service-group>
+  <name>Brother HL-L2310D @ NAS</name>
+  <service protocol="ipv4">
+    <type>_ipp._tcp</type>
+    <subtype>_print._sub._ipp._tcp</subtype>
+    <subtype>_universal._sub._ipp._tcp</subtype>
+    <port>631</port>
+    <txt-record>txtvers=1</txt-record>
+    <txt-record>qtotal=1</txt-record>
+    <txt-record>rp=printers/Brother_HL2310D</txt-record>
+    <txt-record>ty=Brother HL-L2310D</txt-record>
+    <txt-record>note=Synology</txt-record>
+    <txt-record>product=(Brother HL-L2300D series)</txt-record>
+    <txt-record>Color=F</txt-record>
+    <txt-record>Duplex=T</txt-record>
+    <txt-record>pdl=application/pdf,image/jpeg,image/pwg-raster,image/urf</txt-record>
+    <txt-record>URF=V1.4,CP1,W8,PQ4,RS600,DM1,FN3</txt-record>
+  </service>
+</service-group>

@@ -1,0 +1,22 @@
+services:
+  cups:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "192.168.1.200:631:631"
+    environment:
+      CUPS_ADMIN_USER: cupsadmin
+      CUPS_ADMIN_PASSWORD: ${CUPS_ADMIN_PASSWORD:?Set CUPS_ADMIN_PASSWORD in .env}
+      PRINTER_NAME: Brother_HL2310D
+      PRINTER_URI: socket://192.168.1.18:9100
+      # PRINTER_MODEL: driver URI from `lpinfo -m` (optional)
+    volumes:
+      - cups-config:/etc/cups
+      - cups-spool:/var/spool/cups
+    # USB access depends on DSM; see README before enabling:
+    # devices:
+    #   - /dev/bus/usb:/dev/bus/usb
+
+volumes:
+  cups-config:
+  cups-spool:
